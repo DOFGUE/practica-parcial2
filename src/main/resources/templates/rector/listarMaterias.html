@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Todas las Materias - Rector</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+	<!-- Navbar -->
+	<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+		<div class="container-fluid">
+			<a class="navbar-brand" href="/rector/dashboard">Panel Rector</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" th:attr="data-bs-target='#navbarNav'" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarNav">
+				<ul class="navbar-nav ms-auto">
+					<li class="nav-item">
+						<a class="nav-link" th:href="@{/rector/dashboard}">Dashboard</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link active" th:href="@{/rector/listarMaterias}">Materias</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" th:href="@{/logout}">Cerrar Sesion</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<!-- Contenido Principal -->
+	<div class="container mt-5">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="d-flex justify-content-between align-items-center mb-4">
+					<h2>Todas las Materias</h2>
+					<a th:href="@{/rector/crearMateria}" class="btn btn-success">Crear Nueva Materia</a>
+				</div>
+			</div>
+		</div>
+
+		<!-- Lista de Materias -->
+		<div class="row">
+			<div class="col-md-12">
+				<!-- Si hay materias, mostrar tabla -->
+				<div th:if="${not #lists.isEmpty(materias)}">
+					<div class="table-responsive">
+						<table class="table table-striped table-hover">
+							<thead class="table-dark">
+								<tr>
+									<th>Nombre</th>
+									<th>Descripcion</th>
+									<th>Profesor</th>
+									<th>Salon</th>
+									<th>Horario</th>
+									<th>Acciones</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="materia : ${materias}">
+									<td th:text="${materia.nombreMateria}"></td>
+									<td th:text="${materia.descripcionMateria}"></td>
+									<td>
+										<span th:each="profesor : ${materia.profesores}" th:text="${profesor.nombre}" th:if="${profesor != null}"></span>
+									</td>
+									<td>
+										<span th:each="salon : ${materia.salones}" th:text="${salon.nombreSalon}" th:if="${salon != null}"></span>
+									</td>
+									<td th:text="${materia.Horario}"></td>
+									<td>
+										<a th:href="@{/rector/editarMateria/{id}(id=${materia.idMateria})}" class="btn btn-primary btn-sm">Editar</a>
+										<button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" th:attr="data-bs-target='#modalEliminar' + ${materia.idMateria}">Eliminar</button>
+
+										<!-- Modal de confirmacion para eliminar -->
+										<div class="modal fade" th:id="'modalEliminar' + ${materia.idMateria}" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+											<div class="modal-dialog">
+												<div class="modal-content">
+													<div class="modal-header">
+														<h5 class="modal-title" id="modalLabel">Confirmar eliminacion</h5>
+														<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+													</div>
+													<div class="modal-body">
+														Estas seguro de que deseas eliminar la materia <strong th:text="${materia.nombreMateria}"></strong>?
+													</div>
+													<div class="modal-footer">
+														<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+														<a th:href="@{/rector/eliminarMateria/{id}(id=${materia.idMateria})}" class="btn btn-danger">Eliminar</a>
+													</div>
+												</div>
+											</div>
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<!-- Si no hay materias, mostrar mensaje -->
+				<div th:if="${#lists.isEmpty(materias)}" class="alert alert-info" role="alert">
+					<strong>No hay materias registradas.</strong>
+					<p class="mb-0"><a th:href="@{/rector/crearMateria}" class="alert-link">Crear una nueva materia</a></p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Boton volver -->
+		<div class="row mt-4">
+			<div class="col-md-12">
+				<a th:href="@{/rector/dashboard}" class="btn btn-secondary">Volver al Dashboard</a>
+			</div>
+		</div>
+	</div>
+
+	<footer class="bg-light text-center py-4 mt-5">
+		<p class="text-muted">Copyright 2024 Sistema Academico. Todos los derechos reservados.</p>
+	</footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Crear Materia - Rector</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+	<!-- Navbar -->
+	<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+		<div class="container-fluid">
+			<a class="navbar-brand" href="/rector/dashboard">Panel Rector</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" th:attr="data-bs-target='#navbarNav'" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarNav">
+				<ul class="navbar-nav ms-auto">
+					<li class="nav-item">
+						<a class="nav-link" th:href="@{/rector/dashboard}">Dashboard</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" th:href="@{/rector/listarMaterias}">Materias</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" th:href="@{/logout}">Cerrar Sesion</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<!-- Contenido Principal -->
+	<div class="container mt-5">
+		<div class="row">
+			<div class="col-md-8 offset-md-2">
+				<h2 class="mb-4">Crear Nueva Materia</h2>
+
+				<!-- Mensaje de error si existe -->
+				<div th:if="${error}" class="alert alert-danger" role="alert">
+					<strong>Error:</strong> <span th:text="${error}"></span>
+				</div>
+
+				<!-- Formulario de creación de materia -->
+				<div class="card">
+					<div class="card-header bg-success text-white">
+						<h5 class="mb-0">Información de la Materia</h5>
+					</div>
+					<div class="card-body">
+						<form th:action="@{/rector/guardarMateria}" method="post" th:object="${materia}">
+							<!-- Campo: Nombre de la Materia -->
+							<div class="mb-3">
+								<label for="nombreMateria" class="form-label">Nombre de la Materia:</label>
+								<input type="text" class="form-control" id="nombreMateria" name="nombreMateria" th:field="*{nombreMateria}" placeholder="Ej: Matemáticas" required>
+							</div>
+
+							<!-- Campo: Descripción -->
+							<div class="mb-3">
+								<label for="descripcionMateria" class="form-label">Descripción:</label>
+								<textarea class="form-control" id="descripcionMateria" name="descripcionMateria" th:field="*{descripcionMateria}" rows="3" placeholder="Descripción de la materia..." required></textarea>
+							</div>
+
+							<!-- Campo: Horario -->
+							<div class="mb-3">
+								<label for="Horario" class="form-label">Horario:</label>
+								<input type="text" class="form-control" id="Horario" name="Horario" th:field="*{Horario}" placeholder="Ej: Lunes 8:00 AM - 10:00 AM" required>
+							</div>
+
+							<!-- Campo: Profesores (Desplegable Múltiple) -->
+							<div class="mb-3">
+								<label for="profesores" class="form-label">Profesores:</label>
+								<select class="form-control" id="profesores" name="profesores" multiple required>
+									<option value="">-- Selecciona uno o más profesores --</option>
+									<option th:each="profesor : ${profesores}" th:value="${profesor.id}" th:text="${profesor.nombre}"></option>
+								</select>
+								<small class="form-text text-muted">Mantén presionado Ctrl (Cmd en Mac) para seleccionar múltiples profesores.</small>
+							</div>
+
+							<!-- Campo: Salones (Desplegable Múltiple) -->
+							<div class="mb-3">
+								<label for="salones" class="form-label">Salones:</label>
+								<select class="form-control" id="salones" name="salones" multiple required>
+									<option value="">-- Selecciona uno o más salones --</option>
+									<option th:each="salon : ${salones}" th:value="${salon.id}" th:text="${salon.nombreSalon}"></option>
+								</select>
+								<small class="form-text text-muted">Mantén presionado Ctrl (Cmd en Mac) para seleccionar múltiples salones.</small>
+							</div>
+
+							<!-- Botones -->
+							<div class="d-flex gap-2">
+								<button type="submit" class="btn btn-success">Guardar Materia</button>
+								<a th:href="@{/rector/listarMaterias}" class="btn btn-secondary">Cancelar</a>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<footer class="bg-light text-center py-4 mt-5">
+		<p class="text-muted">Copyright 2024 Sistema Academico. Todos los derechos reservados.</p>
+	</footer>
+</body>
+</html>

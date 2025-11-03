@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Iniciar Sesión</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+</style>
+<body>
+ <div class="login-container">
+        <h1>Iniciar Sesión</h1>
+
+        <!-- Mostrar error si credenciales son incorrectas -->
+        <div th:if="${param.error}" class="alert alert-danger">
+            <strong>Error:</strong> Usuario o contraseña incorrectos
+        </div>
+
+        <!-- Mostrar mensaje de logout -->
+        <div th:if="${param.logout}" class="alert alert-success">
+            <strong>Éxito:</strong> Has cerrado sesión
+        </div>
+
+        <!-- Formulario que envía a Spring Security -->
+        <form th:action="@{/login}" method="POST">
+            <div class="mb-3">
+                <label for="username" class="form-label">Usuario</label>
+                <input type="text" class="form-control" id="username" name="username" 
+                       placeholder="Ingresa tu usuario" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="password" name="password" 
+                       placeholder="Ingresa tu contraseña" required>
+            </div>
+
+            <button type="submit" class="btn btn-login btn-primary w-100 text-white">
+                Iniciar Sesión
+            </button>
+        </form>
+    </div>
+</body>
+</html>
